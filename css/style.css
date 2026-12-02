@@ -963,7 +963,7 @@ body.scrolled .navbar-inner {
   
   /* --- Gallery Grid --- */
   .gallery-grid {
-    grid-template-columns: 1fr; /* 1 column on mobile */
+    grid-template-columns: 1fr; 
     grid-auto-rows: 250px;
   }
   .g-tile:nth-child(1) {
@@ -980,7 +980,6 @@ body.scrolled .navbar-inner {
   .hero-h { font-size: 2.5rem; }
   
   /* --- Price List --- */
-  /* Stack the price row vertically so it doesn't squish */
   .price-row {
     flex-direction: column;
     align-items: flex-start;
@@ -1019,6 +1018,51 @@ body.scrolled .navbar-inner {
 @media (min-width: 1600px) {
   .container {
     max-width: 1500px !important;
+  }
+}
+
+/* =========================================
+   MOBILE LAYOUT FIXES
+   ========================================= */
+html, body {
+  overflow-x: hidden; /* Prevents horizontal scrolling */
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+@media (max-width: 991px) {
+  
+  .container, .container-fluid {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: hidden; 
+  }
+
+  
+  .row {
+    margin-left: -10px !important;
+    margin-right: -10px !important;
+  }
+
+  /* Hero Section padding */
+  .hero {
+    padding: 100px 0 40px !important;
+  }
+
+  /* Ticker width on mobile */
+  .ticker-wrap {
+    max-width: 100% !important;
+    border-radius: 0 !important;
+    border-left: none !important;
+    border-right: none !important;
+  }
+
+  /* Hide the compass on mobile */
+  #scrollCompass {
+    display: none !important;
   }
 }
 

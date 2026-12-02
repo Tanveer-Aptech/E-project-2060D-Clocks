@@ -54,6 +54,14 @@
 
                 <div class="d-flex align-items-center justify-content-between w-100">
 
+                     <!-- Visitor Counter -->
+                        <div class="nav-visitors ms-3 d-none d-lg-flex align-items-center gap-2 px-3 py-1 rounded-pill border"
+                            style="font-size: 11px; font-family: 'JetBrains Mono', monospace;">
+                            <span style="width: 6px; height: 6px; background: var(--wine); border-radius: 50%;"></span>
+                            <span>Visitors</span>
+                            <strong id="visitorCount" style="color: var(--bronze);">1,234</strong>
+                        </div>
+
                     <!-- LEFT LINKS  -->
                     <ul class="navbar-nav d-none d-lg-flex flex-row gap-4 flex-grow-1 justify-content-end pe-4">
                         <li class="nav-item"><a class="nav-link" href="#collections">Products</a></li>
@@ -69,6 +77,8 @@
                         </span>
                     </a>
 
+                    
+
                     <!-- RIGHT LINKS & TOGGLE -->
                     <div class="d-flex align-items-center m-0"
                         style="flex: 1; justify-content: space-between; padding-left: 2rem;">
@@ -78,13 +88,7 @@
                             <li class="nav-item"><a class="nav-link" href="#priceList">Price List</a></li>
                             <li class="nav-item"><a class="nav-link" href="#aboutContact">Support</a></li>
                         </ul>
-                        <!-- Visitor Counter -->
-                        <div class="nav-visitors ms-3 d-none d-lg-flex align-items-center gap-2 px-3 py-1 rounded-pill border"
-                            style="font-size: 11px; font-family: 'JetBrains Mono', monospace;">
-                            <span style="width: 6px; height: 6px; background: var(--wine); border-radius: 50%;"></span>
-                            <span>Visitors</span>
-                            <strong id="visitorCount" style="color: var(--bronze);">1,234</strong>
-                        </div>
+                       
                         <!-- DARK MODE TOGGLE BUTTON -->
                         <button id="themeToggle" class="btn btn-link shadow-none p-0 ms-3 text-decoration-none"
                             style="font-size: 1.2rem;">
@@ -389,18 +393,18 @@
                             <div class="mb-3">
                                 <label class="font-mono text-gold text-uppercase d-block mb-1"
                                     style="font-size:10px;">Your Name</label>
-                                <input type="text" required placeholder="Your Name" class="form-control ac-input">
+                                <input type="text" required placeholder="Your Name" class="form-control ac-input" id="contactName">
                             </div>
                             <div class="mb-3">
                                 <label class="font-mono text-gold text-uppercase d-block mb-1"
                                     style="font-size:10px;">Your Email</label>
-                                <input type="email" required placeholder="Valid Email" class="form-control ac-input">
+                                <input type="email" required placeholder="Valid Email" class="form-control ac-input" id="contactEmail">
                             </div>
                             <div class="mb-4">
                                 <label class="font-mono text-gold text-uppercase d-block mb-1"
                                     style="font-size:10px;">Message</label>
                                 <textarea required placeholder="I'm interested in the Platinum Regent…" rows="2"
-                                    class="form-control ac-input"></textarea>
+                                    class="form-control ac-input" id="contactMessage"></textarea>
                             </div>
                             <button type="submit" class="btn btn-warning rounded-1 px-4 py-2 fw-semibold text-dark"
                                 style="background:var(--gold); border:none; font-size:12px;">
@@ -411,7 +415,7 @@
                         </form>
                     </div>
                 </div>
-            </div> <!-- End of row g-4 -->
+            </div>
         </div> <!-- End of container -->
     </section>
     <!-- FOOTER -->

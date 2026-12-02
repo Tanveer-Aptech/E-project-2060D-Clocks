@@ -6,20 +6,20 @@ $(document).ready(function () {
   $.getJSON("data/data.json", function (data) {
     watchData = data.watches; // Save for later
 
-       // --- A. Build Hero Carousel ---
+    // --- A. Build Hero Carousel ---
     var carouselHTML = "";
     // We take the first 4 watches from the JSON to put in the carousel
     data.watches.slice(0, 4).forEach(function (watch, index) {
       // The first image must have the 'active' class
       var activeClass = (index === 0) ? "active" : "";
-      
+
       carouselHTML += `
         <div class="carousel-item ${activeClass} h-100">
           <img src="${watch.img}" alt="${watch.name}">
         </div>
       `;
     });
-    
+
     // Inject the slides into the Bootstrap carousel
     $("#heroCarousel .carousel-inner").html(carouselHTML);
 
@@ -71,42 +71,42 @@ $(document).ready(function () {
     $("#priceTableBody").html(priceHTML);
     $("#priceCount").text("Showing " + data.watches.length + " of " + data.watches.length);
 
-  }).fail(function() {
+  }).fail(function () {
     console.error("Failed to load data.json.");
   });
 
   // 2. INTERACTIONS
 
   // --- Search Filter ---
-  $("#priceSearch").on("keyup", function() {
+  $("#priceSearch").on("keyup", function () {
     var value = $(this).val().toLowerCase();
     var visibleCount = 0;
-    
-    $("#priceTableBody .price-row").filter(function() {
+
+    $("#priceTableBody .price-row").filter(function () {
       var isMatch = $(this).text().toLowerCase().indexOf(value) > -1;
       $(this).toggle(isMatch);
       if (isMatch) visibleCount++;
     });
-    
+
     $("#priceCount").text("Showing " + visibleCount + " of " + watchData.length);
   });
 
   // --- Watch Modal ---
   var watchModal = new bootstrap.Modal(document.getElementById('watchModal'));
-  
-    // --- Watch Modal (For Price List) ---
+
+  // --- Watch Modal (For Price List) ---
   var watchModal = new bootstrap.Modal(document.getElementById('watchModal'));
-  
-  $(document).on("click", ".price-row", function() {
+
+  $(document).on("click", ".price-row", function () {
     // 1. Get the ID (using .attr() is safer than .data() for strict matching)
     var id = $(this).attr("data-watch-id");
-    
+
     // 2. Find the watch. We use '==' instead of '===' to avoid string/number mismatch errors!
-    var watch = watchData.find(function(w) { return w.id == id; });
-    
-    if(watch) {
+    var watch = watchData.find(function (w) { return w.id == id; });
+
+    if (watch) {
       $("#watchModalKicker").text(watch.line + " Collection");
-      
+
       // 3. Build the Modal HTML
       $("#watchModalBody").html(`
         <div class="row g-4 align-items-center">
@@ -141,7 +141,37 @@ $(document).ready(function () {
     }
   });
 
-   // --- C. Newsletter Form ---
+  // Contact Form Submit & Save to LocalStorage
+  $("#contactForm").on("submit", function (e) {
+    e.preventDefault();
+
+    // Get the values (Make sure your HTML inputs have these IDs!)
+    var name = $("#contactName").val();
+    var email = $("#contactEmail").val();
+    var message = $("#contactMessage").val();
+
+    // Create an object to store
+    var inquiryData = {
+      name: name,
+      email: email,
+      message: message,
+      date: new Date().toLocaleString()
+    };
+
+    // Save to localStorage
+    localStorage.setItem("albertoInquiry", JSON.stringify(inquiryData));
+
+    // Show success message
+    $(this).find("button[type='submit']").text("Sent!").prop("disabled", true);
+
+    setTimeout(function () {
+      $("#contactMsg").fadeIn(300);
+      $("#contactForm")[0].reset();
+      $("#contactForm").find("button[type='submit']").html('Send Enquiry <i class="bi bi-arrow-right ms-1"></i>').prop("disabled", false);
+    }, 1000);
+  });
+
+  // --- C. Newsletter Form ---
   $("#newsletterForm").on("submit", function (e) {
     e.preventDefault(); // Stop page reload
     $(this).hide();     // Hide the input box
@@ -180,7 +210,7 @@ $(document).ready(function () {
   } else {
     $("#tickerLocation").text("Karachi · Pakistan");
   }
-    // Navbar Scroll Animation
+  // Navbar Scroll Animation
   $(window).on("scroll", function () {
     if ($(this).scrollTop() > 50) {
       $("body").addClass("scrolled");
@@ -189,30 +219,30 @@ $(document).ready(function () {
     }
   });
 
-    // Contact Form Submit
+  // Contact Form Submit
   $("#contactForm").on("submit", function (e) {
     e.preventDefault(); // Stops page reload
     $(this).find("button[type='submit']").text("Sending...").prop("disabled", true);
-    
+
     // Simulate a 1 second network request
-    setTimeout(function() {
+    setTimeout(function () {
       $("#contactMsg").fadeIn(300);
       $("#contactForm")[0].reset();
       $("#contactForm").find("button[type='submit']").html('Send Enquiry <i class="bi bi-arrow-right ms-1"></i>').prop("disabled", false);
     }, 1000);
   });
 
-    // Visitor Counter 
+  // Visitor Counter 
   var visitors = parseInt(localStorage.getItem("albertoVisitors") || "3241", 10) + 1;
   localStorage.setItem("albertoVisitors", visitors);
   $("#visitorCount").text(visitors.toLocaleString());
 
-    // =========================================
+  // =========================================
   // DARK MODE TOGGLE Via Menus.ui git repo
   // =========================================
-  
+
   var currentTheme = localStorage.getItem("albertoTheme") || "light";
-  
+
   function applyTheme(theme) {
     if (theme === "dark") {
       $("body").attr("data-theme", "dark");
@@ -222,17 +252,17 @@ $(document).ready(function () {
       $("#themeIcon").removeClass("bi-sun-fill").addClass("bi-moon-fill");
     }
   }
-  
+
   // Apply theme on page load
   applyTheme(currentTheme);
-  
+
   // Toggle theme on button click
-  $("#themeToggle").on("click", function() {
+  $("#themeToggle").on("click", function () {
     var newTheme = $("body").attr("data-theme") === "dark" ? "light" : "dark";
     applyTheme(newTheme);
     localStorage.setItem("albertoTheme", newTheme);
   });
-   // =========================================
+  // =========================================
   // SCROLL COMPASS ANIMATION via menus.ui git repo
   // =========================================
   // Map the sections to specific angles (0 is pointing Left)
